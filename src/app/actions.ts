@@ -5,6 +5,7 @@ import { recommendContent, RecommendContentInput } from '@/ai/flows/content-reco
 import { verifyPin as verifyPinFlow, VerifyPinOutput } from '@/ai/flows/pin-verification';
 import { parseM3uContent, M3uParserInput, M3uParserOutput } from '@/ai/flows/m3u-parser';
 
+
 export async function getAdaptiveQuality(input: AdjustVideoQualityInput) {
   try {
     const result = await adjustVideoQuality(input);
@@ -45,3 +46,22 @@ export async function processM3u(input: M3uParserInput): Promise<{ data?: M3uPar
         return { error: "Failed to parse M3U content." };
     }
 }
+
+export async function fetchM3uFromUrl(input: { url: string }): Promise<{ data?: M3uParserOutput; error?: string }> {
+  try {
+    const response = await fetch(input.url);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch from URL: ${response.statusText}`);
+    }
+    const m3uContent = await response.text();
+    if (!m3uContent) {
+        throw new Error("A URL retornou um conteúdo vazio.");
+    }
+    return await processM3u({ m3uContent });
+  } catch (error: any) {
+    console.error("Error fetching or processing M3U from URL:", error);
+    return { error: error.message || "Não foi possível carregar a lista da URL." };
+  }
+}
+
+    
