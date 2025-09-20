@@ -36,7 +36,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
-  { href: '/series', label: 'TV Ao Vivo', icon: Tv },
+  { href: '/series', label: 'Séries', icon: Tv },
   { href: '/movies', label: 'Filmes', icon: Film },
   { href: '/channels', label: 'Canais', icon: ListVideo },
   { href: '/adult', label: 'Adulto', icon: Shield, className: 'text-red-500 hover:text-red-600' },
