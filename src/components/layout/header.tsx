@@ -28,7 +28,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useState } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAuth } from '@/contexts/auth-context';
@@ -43,7 +43,7 @@ const navLinks = [
 ];
 
 const adminNavLinks = [
-    { href: '/admin/content', label: 'Admin', icon: Settings },
+    { href: '/admin/content', label: 'CMS', icon: Settings },
 ]
 
 export function Header() {
@@ -134,7 +134,7 @@ export function Header() {
                 <DropdownMenuItem asChild>
                   <Link href="/admin/content">
                     <Settings className="mr-2" />
-                    Admin
+                    CMS
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
