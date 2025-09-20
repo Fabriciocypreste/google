@@ -55,7 +55,7 @@ export function M3uUploader({ onProcess, title, description }: M3uUploaderProps)
                     toast({ variant: "destructive", title: "Campos Incompletos", description: "Preencha todos os campos do portal." });
                     return;
                 }
-                const constructedUrl = `${dns}/get.php?username=${username}&password=${password}&type=m3u_plus&output=ts`;
+                const constructedUrl = `${dns.trim()}/get.php?username=${username}&password=${password}&type=m3u_plus&output=ts`;
                 result = await fetchM3uFromUrl({ url: constructedUrl });
             }
 
