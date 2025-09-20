@@ -40,10 +40,14 @@ export async function verifyPin(pin: string): Promise<{ data?: VerifyPinOutput; 
 export async function processM3u(input: M3uParserInput): Promise<{ data?: M3uParserOutput; error?: string }> {
     try {
         const result = await parseM3uContent(input);
+        if (!result) {
+            throw new Error("AI parser returned an empty result. The M3U content might be malformed.");
+        }
         return { data: result };
-    } catch (error) {
+    } catch (error: any) {
         console.error("Error processing M3U content:", error);
-        return { error: "Failed to parse M3U content." };
+        const errorMessage = error instanceof Error ? error.message : "Failed to parse M3U content.";
+        return { error: errorMessage };
     }
 }
 
