@@ -11,6 +11,7 @@ import {
   Film,
   Home,
   ListVideo,
+  Shield,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -30,9 +31,10 @@ import { useIsMobile } from '@/hooks/use-mobile';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
-  { href: '/tv', label: 'TV Ao Vivo', icon: Tv },
+  { href: '/series', label: 'TV Ao Vivo', icon: Tv },
   { href: '/movies', label: 'Filmes', icon: Film },
   { href: '/channels', label: 'Canais', icon: ListVideo },
+  { href: '/adult', label: 'Adulto', icon: Shield, className: 'text-red-500 hover:text-red-600' },
 ];
 
 export function Header() {
@@ -49,7 +51,7 @@ export function Header() {
           : 'hidden md:flex'
       )}
     >
-      {navLinks.map(({ href, label, icon: Icon }) => (
+      {navLinks.map(({ href, label, icon: Icon, className }) => (
         <Link
           key={href}
           href={href}
@@ -57,7 +59,8 @@ export function Header() {
           className={cn(
             'transition-colors hover:text-foreground/80 flex items-center gap-2',
             pathname === href ? 'text-foreground' : 'text-foreground/60',
-            isMobileLayout ? 'text-lg font-semibold' : 'text-sm font-medium'
+            isMobileLayout ? 'text-lg font-semibold' : 'text-sm font-medium',
+            className
           )}
         >
           {isMobileLayout && <Icon className="h-5 w-5" />}
@@ -107,6 +110,9 @@ export function Header() {
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/profile">Profile</Link>
+              </DropdownMenuItem>
+               <DropdownMenuItem asChild>
+                <Link href="/admin/content">Admin</Link>
               </DropdownMenuItem>
               <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuSeparator />
