@@ -11,6 +11,7 @@ import {
   Film,
   Home,
   ShieldAlert,
+  ListVideo,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -32,6 +33,7 @@ const navLinks = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/series', label: 'Series', icon: Tv },
   { href: '/movies', label: 'Movies', icon: Film },
+  { href: '/channels', label: 'Canais', icon: ListVideo },
   { href: '/adult', label: 'Adult', icon: ShieldAlert },
 ];
 
