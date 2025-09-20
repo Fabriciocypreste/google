@@ -55,12 +55,12 @@ export async function fetchM3uFromUrl(input: { url: string }): Promise<{ data?: 
     }
     const m3uContent = await response.text();
     if (!m3uContent) {
-        throw new Error("A URL retornou um conteúdo vazio.");
+        throw new Error("The URL returned empty content.");
     }
     return await processM3u({ m3uContent });
   } catch (error: any) {
     console.error("Error fetching or processing M3U from URL:", error);
-    return { error: error.message || "Não foi possível carregar a lista da URL." };
+    return { error: error.message || "Could not load list from URL." };
   }
 }
 
