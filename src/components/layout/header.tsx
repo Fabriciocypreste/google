@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -13,7 +13,8 @@ import {
   ListVideo,
   Shield,
   LogOut,
-  LogIn
+  LogIn,
+  Settings
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -41,11 +42,17 @@ const navLinks = [
   { href: '/adult', label: 'Adulto', icon: Shield, className: 'text-red-500 hover:text-red-600' },
 ];
 
+const adminNavLinks = [
+    { href: '/admin/content', label: 'Admin', icon: Settings },
+]
+
 export function Header() {
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const [isSheetOpen, setSheetOpen] = useState(false);
   const { user, signOut } = useAuth();
+
+  const allNavLinks = user ? [...navLinks, ...adminNavLinks] : navLinks;
 
   const renderNavLinks = (isMobileLayout = false) => (
     <nav
@@ -56,7 +63,7 @@ export function Header() {
           : 'hidden md:flex'
       )}
     >
-      {navLinks.map(({ href, label, icon: Icon, className }) => (
+      {allNavLinks.map(({ href, label, icon: Icon, className }) => (
         <Link
           key={href}
           href={href}
@@ -126,7 +133,7 @@ export function Header() {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/admin/content">
-                    <User className="mr-2" />
+                    <Settings className="mr-2" />
                     Admin
                   </Link>
                 </DropdownMenuItem>
