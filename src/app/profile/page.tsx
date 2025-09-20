@@ -90,18 +90,14 @@ export default function ProfilePage() {
             <CardContent className="space-y-4">
                 <div className="flex justify-between items-center">
                     <span className="font-semibold">Plano:</span>
-                    <span>Premium</span>
+                    <span>Nenhum</span>
                 </div>
                 <div className="flex justify-between items-center">
                     <span className="font-semibold">Status:</span>
-                    <span className="text-green-400">Ativo</span>
-                </div>
-                <div className="flex justify-between items-center">
-                    <span className="font-semibold">Renova em:</span>
-                    <span>30 de Julho, 2024</span>
+                    <span className="text-destructive">Inativo</span>
                 </div>
                 <Separator className="my-2"/>
-                <Button className="w-full">Gerenciar Assinatura</Button>
+                <Button className="w-full">Assinar Agora</Button>
             </CardContent>
           </Card>
         </div>
