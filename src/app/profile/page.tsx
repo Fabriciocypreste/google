@@ -5,15 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/contexts/auth-context";
-import { User, Film, Clock, CreditCard, LogOut, ListPlus, Loader2 } from "lucide-react";
+import { User, Clock, CreditCard, LogOut, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
-import { Textarea } from "@/components/ui/textarea";
+import { useEffect, useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useToast } from "@/hooks/use-toast";
-import { processM3u } from "@/app/actions";
 import type { M3uParserOutput } from "@/ai/flows/m3u-parser";
 import Image from "next/image";
+import { M3uUploader } from "@/components/content/m3u-uploader";
 
 
 export default function ProfilePage() {
@@ -34,40 +32,7 @@ export default function ProfilePage() {
     { id: '5', title: 'The Glitch', watchedAt: '1 week ago' },
   ];
 
-  const [m3uContent, setM3uContent] = useState("");
   const [parsedChannels, setParsedChannels] = useState<M3uParserOutput | null>(null);
-  const [isPending, startTransition] = useTransition();
-  const { toast } = useToast();
-
-  const handleProcessContent = () => {
-    if (!m3uContent.trim()) {
-      toast({
-        variant: "destructive",
-        title: "Conteúdo Vazio",
-        description: "Por favor, cole o conteúdo da sua lista M3U na área de texto.",
-      });
-      return;
-    }
-
-    startTransition(async () => {
-      const { data, error } = await processM3u({ m3uContent });
-      if (error) {
-        toast({
-          variant: "destructive",
-          title: "Erro ao Processar",
-          description: error,
-        });
-        setParsedChannels(null);
-      } else {
-        toast({
-          title: "Lista Processada!",
-          description: `Foram encontrados ${data?.channels.length || 0} canais.`,
-        });
-        setParsedChannels(data || null);
-      }
-    });
-  };
-
 
   if (loading || !user) {
     return (
@@ -122,36 +87,11 @@ export default function ProfilePage() {
             </CardContent>
           </Card>
           
-           <Card>
-            <CardHeader>
-              <CardTitle>Carregar Lista IPTV</CardTitle>
-              <CardDescription>
-                Cole o conteúdo da sua lista de reprodução M3U para importar seus canais.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
-              <Textarea
-                placeholder="#EXTM3U..."
-                className="min-h-[150px] font-mono text-xs"
-                value={m3uContent}
-                onChange={(e) => setM3uContent(e.target.value)}
-                disabled={isPending}
-              />
-              <Button onClick={handleProcessContent} disabled={isPending} className="self-start">
-                {isPending ? (
-                  <>
-                    <Loader2 className="mr-2 animate-spin" />
-                    Processando...
-                  </>
-                ) : (
-                  <>
-                    <ListPlus className="mr-2" />
-                    Processar Lista
-                  </>
-                )}
-              </Button>
-            </CardContent>
-          </Card>
+           <M3uUploader 
+            onProcess={setParsedChannels}
+            title="Carregar Minha Lista IPTV"
+            description="Carregue ou cole o conteúdo da sua lista de reprodução M3U para importar seus canais."
+           />
 
           {parsedChannels && parsedChannels.channels.length > 0 && (
             <Card>
@@ -160,7 +100,7 @@ export default function ProfilePage() {
                 <CardDescription>
                   Revise os canais encontrados na sua lista.
                 </CardDescription>
-              </CardHeader>
+              </Header>
               <CardContent>
                 <div className="max-h-[400px] overflow-y-auto">
                   <Table>
