@@ -40,8 +40,8 @@ export async function verifyPin(pin: string): Promise<{ data?: VerifyPinOutput; 
 export async function processM3u(input: M3uParserInput): Promise<{ data?: M3uParserOutput; error?: string }> {
     try {
         const result = await parseM3uContent(input);
-        if (!result) {
-            throw new Error("AI parser returned an empty result. The M3U content might be malformed.");
+        if (!result || !result.channels) {
+            throw new Error("AI parser returned an empty or invalid result. The M3U content might be malformed or empty.");
         }
         return { data: result };
     } catch (error: any) {
@@ -55,18 +55,25 @@ export async function fetchM3uFromUrl(input: { url: string }): Promise<{ data?: 
   try {
     const response = await fetch(input.url);
     if (!response.ok) {
-      throw new Error(`Failed to fetch from URL: ${response.statusText}`);
+      throw new Error(`Failed to fetch from URL: ${response.status} ${response.statusText}`);
     }
     const m3uContent = await response.text();
     if (!m3uContent) {
         throw new Error("The URL returned empty content.");
     }
-    return await processM3u({ m3uContent });
+    
+    // Call processM3u and check its result
+    const processResult = await processM3u({ m3uContent });
+    if (processResult.error) {
+        // Propagate the error from processM3u
+        throw new Error(processResult.error);
+    }
+
+    return { data: processResult.data };
+
   } catch (error: any) {
     console.error("Error fetching or processing M3U from URL:", error);
     const errorMessage = error instanceof Error ? error.message : "Could not load list from URL.";
     return { error: errorMessage };
   }
 }
-
-    
