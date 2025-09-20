@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Canais',
-  description: 'Browse all available channels on StreamView.',
+  description: 'Navegue por todos os canais disponíveis no StreamView.',
 };
 
 export default function ChannelsPage() {

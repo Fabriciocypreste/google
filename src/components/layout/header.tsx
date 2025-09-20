@@ -10,7 +10,6 @@ import {
   Tv,
   Film,
   Home,
-  ShieldAlert,
   ListVideo,
 } from 'lucide-react';
 
@@ -31,10 +30,9 @@ import { useIsMobile } from '@/hooks/use-mobile';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
-  { href: '/series', label: 'Series', icon: Tv },
-  { href: '/movies', label: 'Movies', icon: Film },
+  { href: '/tv', label: 'TV Ao Vivo', icon: Tv },
+  { href: '/movies', label: 'Filmes', icon: Film },
   { href: '/channels', label: 'Canais', icon: ListVideo },
-  { href: '/adult', label: 'Adult', icon: ShieldAlert },
 ];
 
 export function Header() {

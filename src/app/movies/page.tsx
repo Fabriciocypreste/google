@@ -3,8 +3,8 @@ import { ContentGrid } from "@/components/content/content-grid";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Movies',
-  description: 'Browse all available movies on StreamView.',
+  title: 'Filmes',
+  description: 'Navegue por todos os filmes disponíveis no StreamView.',
 };
 
 export default function MoviesPage() {
@@ -12,7 +12,7 @@ export default function MoviesPage() {
 
     return (
         <div className="container py-8">
-            <h1 className="text-3xl font-bold mb-6 font-headline tracking-tight">Movies</h1>
+            <h1 className="text-3xl font-bold mb-6 font-headline tracking-tight">Filmes</h1>
             <ContentGrid content={movies} />
         </div>
     );
