@@ -210,7 +210,7 @@ const contentData: Content[] = [
     title: 'Love in Paris',
     description: 'Two strangers meet by chance in Paris and spend one unforgettable day together.',
     type: 'movie',
-    genres: ['Romance', 'Comedy', 'Drama'],
+    genres: ['Romance', 'Comedy', 'Drama', 'Adult'],
     posterUrl: 'https://picsum.photos/seed/p18/400/600',
     backdropUrl: 'https://picsum.photos/seed/b18/1280/720',
     releaseYear: 2019,

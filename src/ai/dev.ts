@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/content-recommendations.ts';
 import '@/ai/flows/adaptive-streaming.ts';
+import '@/ai/flows/pin-verification.ts';
