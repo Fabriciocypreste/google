@@ -100,7 +100,7 @@ export default function ProfilePage() {
                 <CardDescription>
                   Revise os canais encontrados na sua lista.
                 </CardDescription>
-              </Header>
+              </CardHeader>
               <CardContent>
                 <div className="max-h-[400px] overflow-y-auto">
                   <Table>
