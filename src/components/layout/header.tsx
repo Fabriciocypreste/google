@@ -90,7 +90,7 @@ export function Header() {
             <Clapperboard className="h-6 w-6 text-primary" />
             <span className="font-bold sm:inline-block">StreamView</span>
           </Link>
-          {!isMobile && renderNavLinks()}
+          {renderNavLinks()}
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2 sm:space-x-4">
