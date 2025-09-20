@@ -14,17 +14,29 @@ import { VideoPlayer } from './video-player';
 import type { Content } from '@/lib/types';
 import { useState } from 'react';
 
-export function VideoPlayerModal({ content }: { content: Content }) {
-  const [isOpen, setIsOpen] = useState(false);
+interface VideoPlayerModalProps {
+  content: Content;
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+  children?: React.ReactNode;
+}
+
+export function VideoPlayerModal({ content, isOpen: controlledIsOpen, onOpenChange: setControlledIsOpen, children }: VideoPlayerModalProps) {
+  const [internalIsOpen, setInternalIsOpen] = useState(false);
+
+  const isOpen = controlledIsOpen ?? internalIsOpen;
+  const setIsOpen = setControlledIsOpen ?? setInternalIsOpen;
+
+  const trigger = children || (
+    <Button size="lg">
+      <PlayCircle className="mr-2 h-5 w-5" />
+      Play
+    </Button>
+  );
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button size="lg">
-          <PlayCircle className="mr-2 h-5 w-5" />
-          Play
-        </Button>
-      </DialogTrigger>
+      {!children && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent className="max-w-4xl h-[80vh] flex flex-col p-0">
         <DialogHeader className="p-4 border-b">
           <DialogTitle>{content.title}</DialogTitle>
