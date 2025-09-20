@@ -72,7 +72,7 @@ export default function ProfilePage() {
   if (loading || !user) {
     return (
         <div className="container flex items-center justify-center py-12">
-            <p>Loading profile...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-primary"/>
         </div>
     );
   }
