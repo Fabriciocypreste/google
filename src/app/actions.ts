@@ -3,6 +3,7 @@
 import { adjustVideoQuality, AdjustVideoQualityInput } from '@/ai/flows/adaptive-streaming';
 import { recommendContent, RecommendContentInput } from '@/ai/flows/content-recommendations';
 import { verifyPin as verifyPinFlow, VerifyPinOutput } from '@/ai/flows/pin-verification';
+import { parseM3uContent, M3uParserInput, M3uParserOutput } from '@/ai/flows/m3u-parser';
 
 export async function getAdaptiveQuality(input: AdjustVideoQualityInput) {
   try {
@@ -32,4 +33,15 @@ export async function verifyPin(pin: string): Promise<{ data?: VerifyPinOutput; 
     console.error('Error in verifyPin:', error);
     return { error: 'Failed to verify PIN.' };
   }
+}
+
+
+export async function processM3u(input: M3uParserInput): Promise<{ data?: M3uParserOutput; error?: string }> {
+    try {
+        const result = await parseM3uContent(input);
+        return { data: result };
+    } catch (error) {
+        console.error("Error processing M3U content:", error);
+        return { error: "Failed to parse M3U content." };
+    }
 }
