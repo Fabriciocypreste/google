@@ -60,7 +60,8 @@ export async function fetchM3uFromUrl(input: { url: string }): Promise<{ data?: 
     return await processM3u({ m3uContent });
   } catch (error: any) {
     console.error("Error fetching or processing M3U from URL:", error);
-    return { error: error.message || "Could not load list from URL." };
+    const errorMessage = error instanceof Error ? error.message : "Could not load list from URL.";
+    return { error: errorMessage };
   }
 }
 
