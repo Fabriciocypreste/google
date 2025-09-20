@@ -83,7 +83,7 @@ export default function WatchPage({ params }: Props) {
           </div>
           <p className="max-w-3xl text-muted-foreground">{content.description}</p>
           
-          <VideoPlayerModal />
+          <VideoPlayerModal content={content} />
 
           <div className="pt-8">
             <Recommendations currentContent={content} allContent={allContent} />

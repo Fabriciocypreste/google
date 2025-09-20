@@ -1,5 +1,8 @@
 import type { Content } from '@/lib/types';
 
+const VOD_STREAM_URL = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+const LIVE_STREAM_URL = 'https://cph-p-4.imedia.dk/Manifest/master.m3u8';
+
 const contentData: Content[] = [
   // Channels (TV Ao Vivo)
   {
@@ -12,6 +15,7 @@ const contentData: Content[] = [
     backdropUrl: 'https://picsum.photos/seed/b_news/1280/720',
     releaseYear: 2024,
     rating: 9.1,
+    streamUrl: LIVE_STREAM_URL,
   },
   {
     id: '2',
@@ -23,6 +27,7 @@ const contentData: Content[] = [
     backdropUrl: 'https://picsum.photos/seed/b_sports/1280/720',
     releaseYear: 2024,
     rating: 8.8,
+    streamUrl: LIVE_STREAM_URL,
   },
   {
     id: '3',
@@ -34,6 +39,7 @@ const contentData: Content[] = [
     backdropUrl: 'https://picsum.photos/seed/b_cinebrasil/1280/720',
     releaseYear: 2024,
     rating: 8.5,
+    streamUrl: VOD_STREAM_URL,
   },
   {
     id: '4',
@@ -45,6 +51,7 @@ const contentData: Content[] = [
     backdropUrl: 'https://picsum.photos/seed/b_kids/1280/720',
     releaseYear: 2024,
     rating: 8.2,
+    streamUrl: VOD_STREAM_URL,
   },
 
   // Movies (Video on Demand)
@@ -59,6 +66,7 @@ const contentData: Content[] = [
     releaseYear: 2023,
     rating: 8.6,
     duration: '2h 15m',
+    streamUrl: VOD_STREAM_URL,
   },
   {
     id: '102',
@@ -71,6 +79,7 @@ const contentData: Content[] = [
     releaseYear: 2022,
     rating: 7.9,
     duration: '1h 58m',
+    streamUrl: VOD_STREAM_URL,
   },
     {
     id: '103',
@@ -83,6 +92,7 @@ const contentData: Content[] = [
     releaseYear: 2021,
     rating: 7.5,
     duration: '1h 45m',
+    streamUrl: VOD_STREAM_URL,
   },
     {
     id: '104',
@@ -95,6 +105,7 @@ const contentData: Content[] = [
     releaseYear: 2024,
     rating: 9.2,
     duration: '2h 05m',
+    streamUrl: VOD_STREAM_URL,
   },
 ];
 

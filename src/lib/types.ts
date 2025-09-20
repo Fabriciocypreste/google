@@ -10,4 +10,5 @@ export interface Content {
   rating: number;
   duration?: string;
   seasons?: number;
+  streamUrl?: string;
 }
