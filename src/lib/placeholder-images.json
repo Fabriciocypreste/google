@@ -1,3 +1,185 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "poster-1",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p1/400/600",
+      "imageHint": "sci-fi movie"
+    },
+    {
+      "id": "backdrop-1",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b1/1280/720",
+      "imageHint": "space opera"
+    },
+    {
+      "id": "poster-2",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p2/400/600",
+      "imageHint": "action thriller"
+    },
+    {
+      "id": "backdrop-2",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b2/1280/720",
+      "imageHint": "city chase"
+    },
+    {
+      "id": "poster-3",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p3/400/600",
+      "imageHint": "fantasy epic"
+    },
+    {
+      "id": "backdrop-3",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b3/1280/720",
+      "imageHint": "mystical forest"
+    },
+    {
+      "id": "poster-4",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p4/400/600",
+      "imageHint": "drama film"
+    },
+    {
+      "id": "backdrop-4",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b4/1280/720",
+      "imageHint": "urban drama"
+    },
+    {
+      "id": "poster-5",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p5/400/600",
+      "imageHint": "comedy movie"
+    },
+    {
+      "id": "backdrop-5",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b5/1280/720",
+      "imageHint": "funny situation"
+    },
+    {
+      "id": "poster-6",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p6/400/600",
+      "imageHint": "horror film"
+    },
+    {
+      "id": "backdrop-6",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b6/1280/720",
+      "imageHint": "haunted house"
+    },
+    {
+      "id": "poster-7",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p7/400/600",
+      "imageHint": "romance movie"
+    },
+    {
+      "id": "backdrop-7",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b7/1280/720",
+      "imageHint": "couple sunset"
+    },
+    {
+      "id": "poster-8",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p8/400/600",
+      "imageHint": "documentary film"
+    },
+    {
+      "id": "backdrop-8",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b8/1280/720",
+      "imageHint": "nature landscape"
+    },
+    {
+      "id": "poster-9",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p9/400/600",
+      "imageHint": "animated movie"
+    },
+    {
+      "id": "backdrop-9",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b9/1280/720",
+      "imageHint": "cartoon world"
+    },
+    {
+      "id": "poster-10",
+      "description": "Abstract cinematic poster",
+      "imageUrl": "https://picsum.photos/seed/p10/400/600",
+      "imageHint": "crime mystery"
+    },
+    {
+      "id": "backdrop-10",
+      "description": "Wide abstract cinematic backdrop",
+      "imageUrl": "https://picsum.photos/seed/b10/1280/720",
+      "imageHint": "detective office"
+    },
+    {
+      "id": "poster-11", "imageUrl": "https://picsum.photos/seed/p11/400/600", "imageHint": "space adventure"
+    },
+    {
+      "id": "backdrop-11", "imageUrl": "https://picsum.photos/seed/b11/1280/720", "imageHint": "galaxy stars"
+    },
+    {
+      "id": "poster-12", "imageUrl": "https://picsum.photos/seed/p12/400/600", "imageHint": "historical drama"
+    },
+    {
+      "id": "backdrop-12", "imageUrl": "https://picsum.photos/seed/b12/1280/720", "imageHint": "ancient castle"
+    },
+    {
+      "id": "poster-13", "imageUrl": "https://picsum.photos/seed/p13/400/600", "imageHint": "teen comedy"
+    },
+    {
+      "id": "backdrop-13", "imageUrl": "https://picsum.photos/seed/b13/1280/720", "imageHint": "high school"
+    },
+    {
+      "id": "poster-14", "imageUrl": "https://picsum.photos/seed/p14/400/600", "imageHint": "psychological thriller"
+    },
+    {
+      "id": "backdrop-14", "imageUrl": "https://picsum.photos/seed/b14/1280/720", "imageHint": "dark alley"
+    },
+    {
+      "id": "poster-15", "imageUrl": "https://picsum.photos/seed/p15/400/600", "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "backdrop-15", "imageUrl": "https://picsum.photos/seed/b15/1280/720", "imageHint": "futuristic skyline"
+    },
+    {
+      "id": "poster-16", "imageUrl": "https://picsum.photos/seed/p16/400/600", "imageHint": "western movie"
+    },
+    {
+      "id": "backdrop-16", "imageUrl": "https://picsum.photos/seed/b16/1280/720", "imageHint": "desert canyon"
+    },
+    {
+      "id": "poster-17", "imageUrl": "https://picsum.photos/seed/p17/400/600", "imageHint": "war film"
+    },
+    {
+      "id": "backdrop-17", "imageUrl": "https://picsum.photos/seed/b17/1280/720", "imageHint": "battlefield"
+    },
+    {
+      "id": "poster-18", "imageUrl": "https://picsum.photos/seed/p18/400/600", "imageHint": "musical"
+    },
+    {
+      "id": "backdrop-18", "imageUrl": "https://picsum.photos/seed/b18/1280/720", "imageHint": "stage lights"
+    },
+    {
+      "id": "poster-19", "imageUrl": "https://picsum.photos/seed/p19/400/600", "imageHint": "superhero movie"
+    },
+    {
+      "id": "backdrop-19", "imageUrl": "https://picsum.photos/seed/b19/1280/720", "imageHint": "city explosion"
+    },
+    {
+      "id": "poster-20", "imageUrl": "https://picsum.photos/seed/p20/400/600", "imageHint": "sports drama"
+    },
+    {
+      "id": "backdrop-20", "imageUrl": "https://picsum.photos/seed/b20/1280/720", "imageHint": "stadium"
+    }
+  ]
 }
